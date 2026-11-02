@@ -46,9 +46,7 @@ class MarkdownRenderCommand(sublime_plugin.TextCommand):
 
         self._ensure_mermaidjs()
 
-        if not AUTO_RELOAD_ON:
-            sublime.run_command("live_reload_enable_plugin_by_name", {"name": 'SimpleRefresh', "enable": True})
-            AUTO_RELOAD_ON = True
+        AUTO_RELOAD_ON = True
 
     def _static_file_path(self, name):
         filename = STATIC_FILES_MAP[name]
